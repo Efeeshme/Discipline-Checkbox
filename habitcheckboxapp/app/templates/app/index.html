@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Daily Habit Checklist</title>
+
+    <style>
+
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(135deg, #e6ebf1, #c8d4e3);
+            height: 100vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        
+        .quote-wall {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(3, 1fr);
+            opacity: 0.45; 
+            padding: 20px;
+            color: #2c3e50;
+        }
+
+        .quote-wall div {
+            font-size: 26px;
+            font-weight: 600;
+            line-height: 32px;
+            opacity: 0.15;
+            transform: rotate(-8deg);
+            user-select: none;
+        }
+
+        
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 550px;
+            margin: 120px auto;
+            background: rgba(255, 255, 255, 0.65);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            backdrop-filter: blur(6px);
+        }
+
+        .title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 60px;
+            color: #2a3e4c;
+            letter-spacing: 1px;
+        }
+
+        
+        .habit {
+            padding: 18px;
+            margin-bottom: 12px;
+            background: rgba(255,255,255,0.55);
+            border-radius: 12px;
+            display:flex;
+            justify-content:space-between;
+            align-items: center;
+            border: 1px solid #cfd9e3;
+        }
+
+        .habit small {
+            color: #2a3e4c;
+            opacity: 0.65;
+        }
+
+        
+        .buttons a {
+            padding: 8px 12px;
+            text-decoration: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            margin-left: 10px;
+            transition: 0.2s;
+        }
+
+        .done { background: #4caf50; }
+        .notdone { background: #e74c3c; }
+        .delete { background: #34495e; }
+
+        .buttons a:hover {
+            filter: brightness(0.48);
+        }
+
+        .add-form {
+            margin-top: 60px;
+            padding: 25px;
+            background: rgba(255,255,255,0.55);
+            border-radius: 20px;
+            border: 1px solid #cfd9e3;
+            backdrop-filter: blur(4px);
+        }
+
+        input, select {
+            width: 85%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 2px solid #a9b7c6;
+            font-size: 14px;
+        }
+
+        button {
+            width: 92%;
+            padding: 12px;
+            background: #2a3e4c;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor:pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #1f2f3a;
+        }
+
+        
+.top-right-info {
+    position: fixed;
+    top: 45px;
+    right: 45px;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.counter-box {
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(5px);
+    padding: 10px 18px;
+    font-size: 21px;
+    font-weight: 600;
+    border-radius: 16px;
+    color: #2a3e4c;
+    box-shadow: 7 12px 21px rgba(0,0,0,0.15);
+    margin-bottom: 20px;
+}
+
+
+.reward-box {
+    background: rgb(40, 202, 11);
+    padding: 9px 13px;
+    border-radius: 18px;
+    font-weight: 800;
+    font-size: 16px;
+    color: #000000;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    cursor: default;
+    transition: 0.5s;
+    border: 1px dashed #8ea2b8;
+    opacity: 0.45;
+}
+
+
+.reward-active {
+    background:  rgb(40, 202, 11);
+    color: #000000;
+    border: none;
+    cursor: pointer;
+    opacity: 1;
+}
+
+.reward-active:hover {
+    background: #1c2c36;
+}
+
+    </style>
+</head>
+
+<body>
+  
+<div class="top-right-info">
+    
+  
+    <div class="counter-box">
+        {{ done }}/{{ total }}
+    </div>
+
+   
+    {% if reward_unlocked %}
+        <div class="reward-box reward-active" onclick="window.location.href= 'https://www.netflix.com/tr/'">
+            Get your reward →
+        </div>
+    {% else %}
+        <div class="reward-box">
+            Get your reward →
+        </div>
+    {% endif %}
+
+</div>
+
+
+<div class="quote-wall">
+    <div>“The future depends on what you do today.”<br>– Gandhi</div>
+    <div>“Discipline equals freedom.”<br>– Jocko Willink</div>
+    <div>“We are what we repeatedly do.”<br>– Aristotle</div>
+    <div>“Fall seven times, stand up eight.”<br>– Japanese Proverb</div>
+    <div>“Action is the foundational key to all success.”<br>– Picasso</div>
+    <div>“Make each day your masterpiece.”<br>– John Wooden</div>
+    <div>“He who conquers himself is the mightiest warrior.”<br>– Confucius</div>
+    <div>“Small steps every day.”</div>
+    <div>“Do something today your future self will thank you for.”</div>
+</div>
+
+
+<div class="container">
+
+    <div class="title">Daily Habit Checklist</div>
+
+    {% for h in habits %}
+    <div class="habit">
+        <div>
+            <strong>{{ h.Obligation }}</strong>
+            <br>
+            <small>Status: {{ h.Status }}</small>
+        </div>
+
+        <div class="buttons">
+            <a href="{% url 'habit_done' h.pk %}" class="done">✔</a>
+            <a href="{% url 'habit_notdone' h.pk %}" class="notdone">✘</a>
+            <a href="{% url 'habit_delete' h.pk %}" class="delete">🗑</a>
+        </div>
+    </div>
+    {% empty %}
+    <p style="text-align:center; color:#2a3e4c;">No habits yet.</p>
+    {% endfor %}
+
+    <form method="POST" class="add-form">
+        {% csrf_token %}
+        <input type="text" name="obligation" placeholder="Habit name..." required>
+        <select name="status">
+            <option value="HASN'T DONE">HASN'T DONE</option>
+            <option value="DONE">DONE</option>
+        </select>
+        <button type="submit">Add Habit</button>
+    </form>
+
+</div>
+
+</body>
+</html>
